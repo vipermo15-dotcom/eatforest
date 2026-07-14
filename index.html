@@ -1,0 +1,1293 @@
+<title>산학협력 프로젝트 과제 안내서 2026</title>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0C2040;
+    --ink-2:     #3E5C7A;
+    --ink-3:     #8AAAC6;
+    --surface:   #EDF1F8;
+    --surface-2: #F6F8FC;
+    --card:      #FFFFFF;
+    --border:    #D0DAE8;
+    --c-eat:     #1A5C3A;
+    --c-bng:     #A84A18;
+    --c-cls:     #2B46A0;
+    --c-ceno:    #08646C;
+    --c-eat-bg:  #E8F5EE;
+    --c-bng-bg:  #F8EDE7;
+    --c-cls-bg:  #E8EDFB;
+    --c-ceno-bg: #E5F3F5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:       #C4D6EE;
+      --ink-2:     #7898B8;
+      --ink-3:     #446688;
+      --surface:   #09141F;
+      --surface-2: #0D1A28;
+      --card:      #142030;
+      --border:    #1C3050;
+      --c-eat:     #2AA870;
+      --c-bng:     #D06A3A;
+      --c-cls:     #5070CC;
+      --c-ceno:    #18A0AA;
+      --c-eat-bg:  #071A10;
+      --c-bng-bg:  #1E0A04;
+      --c-cls-bg:  #081040;
+      --c-ceno-bg: #031518;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink:       #C4D6EE;
+    --ink-2:     #7898B8;
+    --ink-3:     #446688;
+    --surface:   #09141F;
+    --surface-2: #0D1A28;
+    --card:      #142030;
+    --border:    #1C3050;
+    --c-eat:     #2AA870;
+    --c-bng:     #D06A3A;
+    --c-cls:     #5070CC;
+    --c-ceno:    #18A0AA;
+    --c-eat-bg:  #071A10;
+    --c-bng-bg:  #1E0A04;
+    --c-cls-bg:  #081040;
+    --c-ceno-bg: #031518;
+  }
+
+  :root[data-theme="light"] {
+    --ink:       #0C2040;
+    --ink-2:     #3E5C7A;
+    --ink-3:     #8AAAC6;
+    --surface:   #EDF1F8;
+    --surface-2: #F6F8FC;
+    --card:      #FFFFFF;
+    --border:    #D0DAE8;
+    --c-eat:     #1A5C3A;
+    --c-bng:     #A84A18;
+    --c-cls:     #2B46A0;
+    --c-ceno:    #08646C;
+    --c-eat-bg:  #E8F5EE;
+    --c-bng-bg:  #F8EDE7;
+    --c-cls-bg:  #E8EDFB;
+    --c-ceno-bg: #E5F3F5;
+  }
+
+  html { font-size: 15px; }
+
+  body {
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── Header ── */
+  .doc-head {
+    background: var(--ink);
+    color: #fff;
+    padding: 40px 40px 36px;
+    margin: 0 -20px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .doc-head::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 280px; height: 100%;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.04));
+  }
+
+  .doc-head__kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+  }
+
+  .doc-head__title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin-bottom: 20px;
+  }
+
+  .doc-head__meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .doc-head__badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .doc-head__badge strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .company-bar {
+    display: flex;
+    height: 4px;
+    margin-bottom: 36px;
+    border-radius: 0;
+  }
+
+  .company-bar span {
+    flex: 1;
+  }
+
+  .company-bar span:nth-child(1) { background: var(--c-eat); }
+  .company-bar span:nth-child(2) { background: var(--c-bng); }
+  .company-bar span:nth-child(3) { background: var(--c-cls); }
+  .company-bar span:nth-child(4) { background: var(--c-ceno); }
+
+  /* ── Sections ── */
+  .section { margin-bottom: 48px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Company Cards ── */
+  .company-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .company-grid { grid-template-columns: 1fr; }
+  }
+
+  .company-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cc-head {
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cc-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .cc-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .cc-sector {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-top: 1px;
+  }
+
+  .cc-body {
+    padding: 12px 18px;
+    flex: 1;
+  }
+
+  .cc-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .cc-tasks li {
+    font-size: 13px;
+    color: var(--ink-2);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .cc-tasks li::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .cc-foot {
+    padding: 8px 18px 12px;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .cc-foot a { color: inherit; text-decoration: none; }
+
+  /* Company-specific colors */
+  .cc--eat .cc-tag { color: var(--c-eat); }
+  .cc--eat .cc-head { border-left: 4px solid var(--c-eat); }
+  .cc--eat .cc-tasks li::before { background: var(--c-eat); }
+
+  .cc--bng .cc-tag { color: var(--c-bng); }
+  .cc--bng .cc-head { border-left: 4px solid var(--c-bng); }
+  .cc--bng .cc-tasks li::before { background: var(--c-bng); }
+
+  .cc--cls .cc-tag { color: var(--c-cls); }
+  .cc--cls .cc-head { border-left: 4px solid var(--c-cls); }
+  .cc--cls .cc-tasks li::before { background: var(--c-cls); }
+
+  .cc--ceno .cc-tag { color: var(--c-ceno); }
+  .cc--ceno .cc-head { border-left: 4px solid var(--c-ceno); }
+  .cc--ceno .cc-tasks li::before { background: var(--c-ceno); }
+
+  /* ── Schedule Table ── */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+
+  .schedule-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .schedule-table th {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    text-align: left;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .schedule-table th.th--eat { color: var(--c-eat); }
+  .schedule-table th.th--bng { color: var(--c-bng); }
+  .schedule-table th.th--cls { color: var(--c-cls); }
+  .schedule-table th.th--ceno { color: var(--c-ceno); }
+
+  .schedule-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .schedule-table tr:last-child td { border-bottom: none; }
+
+  .schedule-table td.td--week {
+    font-weight: 700;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--ink);
+    background: var(--surface-2);
+    border-right: 1px solid var(--border);
+  }
+
+  .week-num {
+    display: block;
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+  }
+
+  .week-dates {
+    color: var(--ink-2);
+    font-weight: 400;
+    font-size: 11.5px;
+  }
+
+  .td-deadline {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(180, 0, 30, 0.08);
+    color: #B4001E;
+  }
+
+  .td-deadline-dark {
+    background: rgba(255, 80, 80, 0.15);
+    color: #FF6B6B;
+  }
+
+  .schedule-table tr.row--finale td {
+    background: var(--surface);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .row--finale td.td--week {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .row--finale .week-num,
+  .row--finale .week-dates {
+    color: rgba(255,255,255,0.65);
+  }
+
+  .finale-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink-2);
+  }
+
+  /* ── Task Tabs ── */
+  .tabs { }
+
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 0;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--ink-2);
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+
+  .tab-btn.active--eat { color: var(--c-eat); border-bottom-color: var(--c-eat); }
+  .tab-btn.active--bng { color: var(--c-bng); border-bottom-color: var(--c-bng); }
+  .tab-btn.active--cls { color: var(--c-cls); border-bottom-color: var(--c-cls); }
+  .tab-btn.active--ceno { color: var(--c-ceno); border-bottom-color: var(--c-ceno); }
+
+  .tab-panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 24px;
+  }
+
+  .tab-panel.is-active { display: block; }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .task-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 480px) {
+    .task-item { grid-template-columns: 1fr; }
+  }
+
+  .task-code {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 8px;
+    border-radius: 4px;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .task--eat .task-code { background: var(--c-eat-bg); color: var(--c-eat); }
+  .task--bng .task-code { background: var(--c-bng-bg); color: var(--c-bng); }
+  .task--cls .task-code { background: var(--c-cls-bg); color: var(--c-cls); }
+  .task--ceno .task-code { background: var(--c-ceno-bg); color: var(--c-ceno); }
+
+  .task-content { }
+
+  .task-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .task-desc {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 8px;
+  }
+
+  .task-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .spec-chip {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .spec-chip.spec--file {
+    font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .task-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 4px 0;
+  }
+
+  /* ── Rules Section ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+
+  .rule-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .rule-box h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  .rule-table td {
+    padding: 5px 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rule-table tr:last-child td { border-bottom: none; }
+
+  .rule-table td:first-child {
+    color: var(--ink-2);
+    width: 80px;
+    padding-right: 10px;
+    font-size: 12px;
+  }
+
+  .code-label {
+    font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+    font-size: 12px;
+    background: var(--surface);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .naming-example {
+    margin-top: 12px;
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+
+  .naming-example p {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .naming-examples {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .naming-examples li {
+    font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  /* ── Checklist ── */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .checklist-grid { grid-template-columns: 1fr; }
+  }
+
+  .cl-week {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .cl-week-head {
+    padding: 8px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .cl-week-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cl-week-date {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cl-items {
+    list-style: none;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cl-items li {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .cl-check {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .cl-week--finale {
+    grid-column: 1 / -1;
+    border-color: var(--ink);
+  }
+
+  .cl-week--finale .cl-week-head {
+    background: var(--ink);
+  }
+
+  .cl-week--finale .cl-week-label {
+    color: #fff;
+  }
+
+  .cl-week--finale .cl-week-date {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .cl-items--finale {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+  }
+
+  @media (max-width: 480px) {
+    .cl-items--finale { grid-template-columns: 1fr; }
+  }
+
+  /* ── Utility ── */
+  .notice {
+    background: var(--surface);
+    border-left: 3px solid var(--c-cls);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-top: 16px;
+  }
+
+  .notice strong { color: var(--ink); font-weight: 700; }
+
+  @media print {
+    body { background: #fff; }
+    .page { max-width: 100%; padding: 0; }
+    .doc-head { margin: 0 0 24px; }
+    .tab-panel { display: block !important; border-top: 1px solid var(--border); border-radius: 0; }
+    .tab-nav { display: none; }
+    .section { break-inside: avoid; }
+  }
+</style>
+
+<div class="page">
+
+  <!-- Header -->
+  <header class="doc-head">
+    <p class="doc-head__kicker">서울시기술교육원 컴퓨터그래픽디자인과 · 산학협력 프로젝트</p>
+    <h1 class="doc-head__title">과제 안내서</h1>
+    <div class="doc-head__meta">
+      <span class="doc-head__badge"><strong>협력 업체</strong> 4사</span>
+      <span class="doc-head__badge"><strong>기간</strong> 2026. 07. 14 – 08. 31</span>
+      <span class="doc-head__badge"><strong>총</strong> 7주</span>
+    </div>
+  </header>
+
+  <div class="company-bar" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- 1. Company Overview -->
+  <section class="section">
+    <h2 class="section-title">협력 업체 개요</h2>
+    <div class="company-grid">
+
+      <div class="company-card cc--eat">
+        <div class="cc-head">
+          <p class="cc-tag">잇포레스트</p>
+          <p class="cc-name">eat.for.rest</p>
+          <p class="cc-sector">비건 프리미엄 베이커리 · SNS 콘텐츠</p>
+        </div>
+        <div class="cc-body">
+          <ul class="cc-tasks">
+            <li>브랜드 무드보드 & 톤앤매너 정의</li>
+            <li>인스타그램 카드뉴스 8장 (반려견 + 시니어 에디션)</li>
+            <li>인스타그램 캡션 & 해시태그 2세트</li>
+          </ul>
+        </div>
+        <div class="cc-foot">instagram.com/eat.for.rest_bakery</div>
+      </div>
+
+      <div class="company-card cc--bng">
+        <div class="cc-head">
+          <p class="cc-tag">비앤지산업</p>
+          <p class="cc-name">BNG Design Studio</p>
+          <p class="cc-sector">그래픽디자인 · 소상공인 홍보물</p>
+        </div>
+        <div class="cc-body">
+          <ul class="cc-tasks">
+            <li>로고 시안 3안 제작 (CI/BI)</li>
+            <li>소상공인 SNS 카드뉴스 4장</li>
+            <li>리플렛 or 브로슈어 초안 1종</li>
+          </ul>
+        </div>
+        <div class="cc-foot">이성재 대표 · 010-8949-9269 · bng9268@naver.com</div>
+      </div>
+
+      <div class="company-card cc--cls">
+        <div class="cc-head">
+          <p class="cc-tag">씨엘에스</p>
+          <p class="cc-name">㈜CLS</p>
+          <p class="cc-sector">미디어 서비스 · CI 기반 서식 & 홍보물</p>
+        </div>
+        <div class="cc-body">
+          <ul class="cc-tasks">
+            <li>회사소개서 레이아웃 초안 (A4 6p 이상)</li>
+            <li>CI 서식류 2종 (봉투·레터지·PPT 템플릿 중 택 2)</li>
+            <li>디지털 배너 또는 SNS 홍보 이미지 2종</li>
+          </ul>
+        </div>
+        <div class="cc-foot">이수진 매니저 · 010-7711-8266 · SBS프리즘타워 14층</div>
+      </div>
+
+      <div class="company-card cc--ceno">
+        <div class="cc-head">
+          <p class="cc-tag">씨노스튜디오</p>
+          <p class="cc-name">CENO STUDIO</p>
+          <p class="cc-sector">사진 스튜디오 · 오프라인 & SNS 홍보</p>
+        </div>
+        <div class="cc-body">
+          <ul class="cc-tasks">
+            <li>서비스 안내판 & 가격표 시안 2종</li>
+            <li>인스타그램 홍보 이미지 4종</li>
+            <li>네이버 플레이스 배너 초안 1종</li>
+          </ul>
+        </div>
+        <div class="cc-foot">0506-636-6568 · 종로구 자하문로33다길 18</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. Schedule -->
+  <section class="section">
+    <h2 class="section-title">전체 일정표</h2>
+    <div class="table-wrap">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>주차</th>
+            <th class="th--eat">잇포레스트</th>
+            <th class="th--bng">비앤지산업</th>
+            <th class="th--cls">씨엘에스</th>
+            <th class="th--ceno">씨노스튜디오</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td--week">
+              <span class="week-num">W1</span>
+              브리핑
+              <br><span class="week-dates">7/14 – 18</span>
+            </td>
+            <td>브리프 시트 작성<br>기존 채널 분석·레퍼런스 수집</td>
+            <td>브리프 시트 작성<br>로고 레퍼런스 무드보드 착수</td>
+            <td>브리프 시트 작성<br>CI 소스 수령·서식 목록 확정</td>
+            <td>현장 촬영·서비스 목록 확인<br>레퍼런스 수집</td>
+          </tr>
+          <tr>
+            <td class="td--week">
+              <span class="week-num">W2</span>
+              기획
+              <br><span class="week-dates">7/21 – 25</span>
+            </td>
+            <td>무드보드 완성<br>콘텐츠 기획·톤앤매너 확정<br><span class="td-deadline">기획안 강사 확인 (금)</span></td>
+            <td>로고 콘셉트 3방향 기획<br>스케치<br><span class="td-deadline">기획안 강사 확인 (금)</span></td>
+            <td>레이아웃 기획·스케치<br><span class="td-deadline">기획안 강사 확인 (금)</span></td>
+            <td>콘셉트 기획·스케치<br><span class="td-deadline">기획안 강사 확인 (금)</span></td>
+          </tr>
+          <tr>
+            <td class="td--week">
+              <span class="week-num">W3</span>
+              1차 시안
+              <br><span class="week-dates">7/28 – 8/1</span>
+            </td>
+            <td>카드뉴스 초안 4장 제작<br>(반려견 에디션)</td>
+            <td>로고 시안 3안 완성</td>
+            <td>서식류 시안 2종<br>(봉투 or 레터지)</td>
+            <td>서비스 안내판 시안<br>SNS 이미지 초안 2종</td>
+          </tr>
+          <tr>
+            <td class="td--week">
+              <span class="week-num">W4</span>
+              시안 완성
+              <br><span class="week-dates">8/4 – 8</span>
+            </td>
+            <td>카드뉴스 8장 완성<br>캡션 & 해시태그 2세트<br><span class="td-deadline">중간 발표 (금)</span></td>
+            <td>SNS 카드뉴스 4장<br>브로슈어 기획안<br><span class="td-deadline">중간 발표 (금)</span></td>
+            <td>회사소개서 초안<br>PPT 템플릿 or 배너<br><span class="td-deadline">중간 발표 (금)</span></td>
+            <td>SNS 이미지 4종 완성<br>네이버 배너 초안<br><span class="td-deadline">중간 발표 (금)</span></td>
+          </tr>
+          <tr>
+            <td class="td--week">
+              <span class="week-num">W5</span>
+              업체 검수
+              <br><span class="week-dates">8/11 – 15</span>
+            </td>
+            <td>업체 검수 발표<br>피드백 수렴 & 수정 방향 확정</td>
+            <td>업체 검수 발표<br>로고 1안 확정·수정</td>
+            <td>담당자 검수 발표<br>수정 방향 확정</td>
+            <td>업체 검수 발표<br>수정 방향 확정</td>
+          </tr>
+          <tr>
+            <td class="td--week">
+              <span class="week-num">W6</span>
+              최종 납품
+              <br><span class="week-dates">8/18 – 22</span>
+            </td>
+            <td>최종 수정 완료<br>파일 패키지 납품<br><span class="td-deadline">납품 마감 (금)</span></td>
+            <td>최종 수정 완료<br>파일 패키지 납품<br><span class="td-deadline">납품 마감 (금)</span></td>
+            <td>최종 수정 완료<br>파일 패키지 납품<br><span class="td-deadline">납품 마감 (금)</span></td>
+            <td>최종 수정 완료<br>파일 패키지 납품<br><span class="td-deadline">납품 마감 (금)</span></td>
+          </tr>
+          <tr>
+            <td class="td--week">
+              <span class="week-num">W7</span>
+              포트폴리오
+              <br><span class="week-dates">8/25 – 29</span>
+            </td>
+            <td>포트폴리오 PDF 제작<br>(A4, 10p 이상)<br><span class="td-deadline">제출 마감 (금)</span></td>
+            <td>포트폴리오 PDF 제작<br>(A4, 10p 이상)<br><span class="td-deadline">제출 마감 (금)</span></td>
+            <td>포트폴리오 PDF 제작<br>(A4, 10p 이상)<br><span class="td-deadline">제출 마감 (금)</span></td>
+            <td>포트폴리오 PDF 제작<br>(A4, 10p 이상)<br><span class="td-deadline">제출 마감 (금)</span></td>
+          </tr>
+          <tr class="row--finale">
+            <td class="td--week">
+              <span class="week-num">발표</span>
+              결과 발표회
+              <br><span class="week-dates">8/31 (월)</span>
+            </td>
+            <td colspan="4" class="finale-label">전체 합동 결과 발표회 · 업체 담당자 참석</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Per-company Tasks -->
+  <section class="section">
+    <h2 class="section-title">업체별 과제 상세</h2>
+
+    <div class="tabs">
+      <div class="tab-nav" role="tablist">
+        <button class="tab-btn active--eat" data-tab="eat" role="tab">잇포레스트</button>
+        <button class="tab-btn" data-tab="bng" role="tab">비앤지산업</button>
+        <button class="tab-btn" data-tab="cls" role="tab">씨엘에스</button>
+        <button class="tab-btn" data-tab="ceno" role="tab">씨노스튜디오</button>
+      </div>
+
+      <!-- 잇포레스트 -->
+      <div class="tab-panel is-active" id="tab-eat" role="tabpanel">
+        <div class="task-list">
+          <div class="task-item task--eat">
+            <div class="task-code">TASK A</div>
+            <div class="task-content">
+              <p class="task-title">브랜드 무드보드 & 톤앤매너 가이드</p>
+              <p class="task-desc">잇포레스트 기존 채널(인스타그램·스마트스토어)을 분석하고 브랜드 방향성을 정리합니다. 무드보드 이미지 12장 이상, 컬러·폰트·분위기를 A4 1장으로 요약합니다.</p>
+              <div class="task-specs">
+                <span class="spec-chip">무드보드 A4 1장</span>
+                <span class="spec-chip">톤앤매너 요약 A4 1장</span>
+                <span class="spec-chip spec--file">잇포_A01_이름.pdf</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--eat">
+            <div class="task-code">TASK B</div>
+            <div class="task-content">
+              <p class="task-title">반려견 에디션 카드뉴스 4장</p>
+              <p class="task-desc">반려견 보호자 타겟. 훅카드 → 공감카드 → 증명카드 → CTA카드 구성. 잇포레스트 브랜드 컬러(파스텔 블루 #3A9EC2)를 에디션 포인트로 활용합니다.</p>
+              <div class="task-specs">
+                <span class="spec-chip">1080×1080px</span>
+                <span class="spec-chip">RGB · 72dpi</span>
+                <span class="spec-chip">4장 시리즈</span>
+                <span class="spec-chip spec--file">잇포_B01~B04_이름.jpg + AI</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--eat">
+            <div class="task-code">TASK C</div>
+            <div class="task-content">
+              <p class="task-title">시니어 에디션 카드뉴스 4장</p>
+              <p class="task-desc">시니어 고객 타겟. B와 동일 4장 구조. 에디션 포인트 컬러는 라벤더 #8B62B8. 건강·안심 키워드 중심 메시지.</p>
+              <div class="task-specs">
+                <span class="spec-chip">1080×1080px</span>
+                <span class="spec-chip">RGB · 72dpi</span>
+                <span class="spec-chip">4장 시리즈</span>
+                <span class="spec-chip spec--file">잇포_C01~C04_이름.jpg + AI</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--eat">
+            <div class="task-code">TASK D</div>
+            <div class="task-content">
+              <p class="task-title">인스타그램 캡션 & 해시태그 2세트</p>
+              <p class="task-desc">반려견 에디션 캡션 1세트 + 시니어 에디션 캡션 1세트. 각 캡션 150자 이내, 해시태그 15개 이상 포함.</p>
+              <div class="task-specs">
+                <span class="spec-chip">txt 파일</span>
+                <span class="spec-chip spec--file">잇포_D01_이름.txt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 비앤지산업 -->
+      <div class="tab-panel" id="tab-bng" role="tabpanel">
+        <div class="task-list">
+          <div class="task-item task--bng">
+            <div class="task-code">TASK A</div>
+            <div class="task-content">
+              <p class="task-title">로고 시안 3안 (CI/BI)</p>
+              <p class="task-desc">비앤지 디자인스튜디오 신규 로고. 콘셉트가 다른 3개 안을 A4 제안서 형식으로 제출합니다. 각 안에 컬러버전 + 모노버전 포함.</p>
+              <div class="task-specs">
+                <span class="spec-chip">A4 제안서 형식</span>
+                <span class="spec-chip">컬러 + 모노 각 안</span>
+                <span class="spec-chip spec--file">비앤지_A01_이름.ai + PDF</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--bng">
+            <div class="task-code">TASK B</div>
+            <div class="task-content">
+              <p class="task-title">소상공인 SNS 카드뉴스 4장</p>
+              <p class="task-desc">비앤지가 서비스하는 소상공인 클라이언트 대상 인스타그램 피드 콘텐츠 제작. 업종·타겟은 강사와 협의하여 결정.</p>
+              <div class="task-specs">
+                <span class="spec-chip">1080×1080px</span>
+                <span class="spec-chip">RGB · 72dpi</span>
+                <span class="spec-chip spec--file">비앤지_B01~B04_이름.jpg + AI</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--bng">
+            <div class="task-code">TASK C</div>
+            <div class="task-content">
+              <p class="task-title">리플렛 또는 브로슈어 초안</p>
+              <p class="task-desc">A4 2단 접지 리플렛 또는 A4 3단 접지 브로슈어 중 1종. 비앤지 서비스 소개 또는 소상공인 홍보물로 활용 가능한 형태.</p>
+              <div class="task-specs">
+                <span class="spec-chip">300dpi · CMYK</span>
+                <span class="spec-chip">도련 3mm</span>
+                <span class="spec-chip">폰트 아웃라인</span>
+                <span class="spec-chip spec--file">비앤지_C01_이름.ai + PDF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 씨엘에스 -->
+      <div class="tab-panel" id="tab-cls" role="tabpanel">
+        <div class="task-list">
+          <div class="task-item task--cls">
+            <div class="task-code">TASK A</div>
+            <div class="task-content">
+              <p class="task-title">회사소개서 레이아웃 초안</p>
+              <p class="task-desc">㈜CLS 확정 CI(컬러·폰트)를 적용한 회사소개서. A4 6페이지 이상. 커버 + 회사개요 + 서비스소개 + 레퍼런스 + 연락처 구성.</p>
+              <div class="task-specs">
+                <span class="spec-chip">A4 6p 이상</span>
+                <span class="spec-chip">300dpi · CMYK</span>
+                <span class="spec-chip">도련 3mm</span>
+                <span class="spec-chip spec--file">CLS_A01_이름.ai + PDF</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--cls">
+            <div class="task-code">TASK B</div>
+            <div class="task-content">
+              <p class="task-title">CI 서식류 2종</p>
+              <p class="task-desc">봉투 · 레터지 · PPT 템플릿 중 2종 선택. 인쇄물은 인쇄 사양 적용, PPT는 16:9 와이드스크린.</p>
+              <div class="task-specs">
+                <span class="spec-chip">인쇄물 300dpi CMYK</span>
+                <span class="spec-chip">PPT 16:9</span>
+                <span class="spec-chip">도련 3mm (인쇄만)</span>
+                <span class="spec-chip spec--file">CLS_B01~B02_이름.ai + PDF</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--cls">
+            <div class="task-code">TASK C</div>
+            <div class="task-content">
+              <p class="task-title">디지털 배너 or SNS 홍보 이미지 2종</p>
+              <p class="task-desc">웹 배너(GIF 또는 JPG) 또는 인스타그램 홍보 이미지. CI 컬러·폰트 시스템 일관 적용.</p>
+              <div class="task-specs">
+                <span class="spec-chip">RGB · 72dpi</span>
+                <span class="spec-chip">웹 배너 or SNS 이미지</span>
+                <span class="spec-chip spec--file">CLS_C01~C02_이름.jpg + AI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 씨노스튜디오 -->
+      <div class="tab-panel" id="tab-ceno" role="tabpanel">
+        <div class="task-list">
+          <div class="task-item task--ceno">
+            <div class="task-code">TASK A</div>
+            <div class="task-content">
+              <p class="task-title">서비스 안내판 & 가격표 시안 2종</p>
+              <p class="task-desc">매장 내 부착용. 증명사진 / 여권·비자사진 / 프로필사진 서비스 정보 포함. A3 or A2 사이즈 기준 설계.</p>
+              <div class="task-specs">
+                <span class="spec-chip">A3 or A2 기준</span>
+                <span class="spec-chip">300dpi · CMYK</span>
+                <span class="spec-chip">도련 3mm</span>
+                <span class="spec-chip spec--file">씨노_A01~A02_이름.ai + PDF</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--ceno">
+            <div class="task-code">TASK B</div>
+            <div class="task-content">
+              <p class="task-title">인스타그램 홍보 이미지 4종</p>
+              <p class="task-desc">서비스 소개 피드 이미지. 증명·여권·프로필 서비스별 포인트 이미지 + 리뷰/후기 활용 템플릿 구성.</p>
+              <div class="task-specs">
+                <span class="spec-chip">1080×1080px</span>
+                <span class="spec-chip">RGB · 72dpi</span>
+                <span class="spec-chip spec--file">씨노_B01~B04_이름.jpg + AI</span>
+              </div>
+            </div>
+          </div>
+          <hr class="task-divider">
+          <div class="task-item task--ceno">
+            <div class="task-code">TASK C</div>
+            <div class="task-content">
+              <p class="task-title">네이버 플레이스 배너 초안</p>
+              <p class="task-desc">네이버 플레이스 메인 배너 사이즈(860×400px). 스튜디오 분위기와 서비스 핵심 메시지를 담습니다.</p>
+              <div class="task-specs">
+                <span class="spec-chip">860×400px</span>
+                <span class="spec-chip">RGB · 72dpi</span>
+                <span class="spec-chip spec--file">씨노_C01_이름.jpg + AI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Submission Rules -->
+  <section class="section">
+    <h2 class="section-title">파일 제출 규칙</h2>
+    <div class="rules-grid">
+
+      <div class="rule-box">
+        <h3>파일명 규칙</h3>
+        <table class="rule-table">
+          <tr><td>형식</td><td><span class="code-label">[업체약칭]_[과제코드]_[이름].[확장자]</span></td></tr>
+          <tr><td>잇포레스트</td><td><span class="code-label">잇포_B01_홍길동.ai</span></td></tr>
+          <tr><td>비앤지산업</td><td><span class="code-label">비앤지_A01_홍길동.ai</span></td></tr>
+          <tr><td>씨엘에스</td><td><span class="code-label">CLS_A01_홍길동.ai</span></td></tr>
+          <tr><td>씨노스튜디오</td><td><span class="code-label">씨노_B02_홍길동.jpg</span></td></tr>
+        </table>
+        <div class="naming-example">
+          <p>납품 폴더 구조</p>
+          <ul class="naming-examples">
+            <li>홍길동_잇포레스트/</li>
+            <li>├ 잇포_A01_홍길동.pdf</li>
+            <li>├ 잇포_B01~B04_홍길동.ai</li>
+            <li>├ 잇포_B01~B04_홍길동.jpg</li>
+            <li>└ 잇포_D01_홍길동.txt</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <h3>파일 사양</h3>
+        <table class="rule-table">
+          <tr><td>인쇄물</td><td>300dpi · CMYK · 도련 3mm<br>AI 원본 + PDF 최종본</td></tr>
+          <tr><td>화면용</td><td>72–96dpi · RGB<br>AI 원본 + JPG (고품질 저장)</td></tr>
+          <tr><td>폰트</td><td>AI 원본 저장 전 전체 아웃라인 필수</td></tr>
+          <tr><td>PPT</td><td>16:9 · .pptx 원본 + PDF</td></tr>
+          <tr><td>캡션</td><td>.txt 파일 · UTF-8 인코딩</td></tr>
+          <tr><td>압축</td><td>[이름]_[업체명].zip 으로 압축 제출</td></tr>
+        </table>
+      </div>
+
+    </div>
+    <div class="notice">
+      <strong>포트폴리오 PDF</strong> — A4 세로 기준, 10페이지 이상. 커버·작업 과정(스케치/기획)·최종 결과물·반성문 1장 순서로 구성하며, 기업 정보 미포함 버전으로 제출합니다.
+    </div>
+  </section>
+
+  <!-- 5. Checklist -->
+  <section class="section">
+    <h2 class="section-title">주차별 체크리스트</h2>
+    <div class="checklist-grid">
+
+      <div class="cl-week">
+        <div class="cl-week-head">
+          <span class="cl-week-label">W1 — 브리핑</span>
+          <span class="cl-week-date">7/14 – 18</span>
+        </div>
+        <ul class="cl-items">
+          <li><span class="cl-check" aria-hidden="true"></span>브리프 시트 작성 완료 & 강사 제출</li>
+          <li><span class="cl-check" aria-hidden="true"></span>업체 홈페이지·SNS 스크린샷 저장</li>
+          <li><span class="cl-check" aria-hidden="true"></span>경쟁사 2개 이상 레퍼런스 수집</li>
+        </ul>
+      </div>
+
+      <div class="cl-week">
+        <div class="cl-week-head">
+          <span class="cl-week-label">W2 — 기획</span>
+          <span class="cl-week-date">7/21 – 25</span>
+        </div>
+        <ul class="cl-items">
+          <li><span class="cl-check" aria-hidden="true"></span>무드보드 완성 (이미지 12장 이상)</li>
+          <li><span class="cl-check" aria-hidden="true"></span>콘셉트 방향 강사 확인</li>
+          <li><span class="cl-check" aria-hidden="true"></span>기획안 금요일 제출</li>
+        </ul>
+      </div>
+
+      <div class="cl-week">
+        <div class="cl-week-head">
+          <span class="cl-week-label">W3 — 1차 시안</span>
+          <span class="cl-week-date">7/28 – 8/1</span>
+        </div>
+        <ul class="cl-items">
+          <li><span class="cl-check" aria-hidden="true"></span>과제 최소 1종 초안 완성</li>
+          <li><span class="cl-check" aria-hidden="true"></span>강사 개별 피드백 수렴</li>
+        </ul>
+      </div>
+
+      <div class="cl-week">
+        <div class="cl-week-head">
+          <span class="cl-week-label">W4 — 시안 완성</span>
+          <span class="cl-week-date">8/4 – 8</span>
+        </div>
+        <ul class="cl-items">
+          <li><span class="cl-check" aria-hidden="true"></span>전체 과제 초안 완성</li>
+          <li><span class="cl-check" aria-hidden="true"></span>중간 발표 자료(PDF) 준비</li>
+          <li><span class="cl-check" aria-hidden="true"></span>중간 발표 금요일 참석</li>
+        </ul>
+      </div>
+
+      <div class="cl-week">
+        <div class="cl-week-head">
+          <span class="cl-week-label">W5 — 업체 검수</span>
+          <span class="cl-week-date">8/11 – 15</span>
+        </div>
+        <ul class="cl-items">
+          <li><span class="cl-check" aria-hidden="true"></span>업체 검수 발표 참석</li>
+          <li><span class="cl-check" aria-hidden="true"></span>피드백 내용 메모·문서화</li>
+          <li><span class="cl-check" aria-hidden="true"></span>수정 우선순위 강사 확인</li>
+        </ul>
+      </div>
+
+      <div class="cl-week">
+        <div class="cl-week-head">
+          <span class="cl-week-label">W6 — 최종 납품</span>
+          <span class="cl-week-date">8/18 – 22</span>
+        </div>
+        <ul class="cl-items">
+          <li><span class="cl-check" aria-hidden="true"></span>최종 수정 완료</li>
+          <li><span class="cl-check" aria-hidden="true"></span>해상도·CMYK·아웃라인 최종 점검</li>
+          <li><span class="cl-check" aria-hidden="true"></span>납품 패키지 압축 & 금요일 제출</li>
+        </ul>
+      </div>
+
+      <div class="cl-week">
+        <div class="cl-week-head">
+          <span class="cl-week-label">W7 — 포트폴리오</span>
+          <span class="cl-week-date">8/25 – 29</span>
+        </div>
+        <ul class="cl-items">
+          <li><span class="cl-check" aria-hidden="true"></span>포트폴리오 PDF 제작 (A4 10p 이상)</li>
+          <li><span class="cl-check" aria-hidden="true"></span>강사 최종 확인 후 제출</li>
+          <li><span class="cl-check" aria-hidden="true"></span>결과 발표 자료 준비</li>
+        </ul>
+      </div>
+
+      <div class="cl-week cl-week--finale">
+        <div class="cl-week-head">
+          <span class="cl-week-label">결과 발표회</span>
+          <span class="cl-week-date">8/31 (월)</span>
+        </div>
+        <ul class="cl-items cl-items--finale">
+          <li><span class="cl-check" aria-hidden="true"></span>전체 합동 결과 발표 참석</li>
+          <li><span class="cl-check" aria-hidden="true"></span>발표 자료 출력물 지참</li>
+          <li><span class="cl-check" aria-hidden="true"></span>업체 담당자 참석 확인</li>
+          <li><span class="cl-check" aria-hidden="true"></span>최종 파일 일괄 제출 완료</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll(".tab-btn");
+    var panels = document.querySelectorAll(".tab-panel");
+
+    var activeClasses = {
+      eat: "active--eat",
+      bng: "active--bng",
+      cls: "active--cls",
+      ceno: "active--ceno"
+    };
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-tab");
+
+        tabs.forEach(function (b) {
+          b.className = "tab-btn";
+        });
+
+        panels.forEach(function (p) {
+          p.classList.remove("is-active");
+        });
+
+        if (activeClasses[target]) {
+          btn.classList.add(activeClasses[target]);
+        }
+
+        var panel = document.getElementById("tab-" + target);
+        if (panel) panel.classList.add("is-active");
+      });
+    });
+  })();
+</script>
