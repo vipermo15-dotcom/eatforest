@@ -1,0 +1,701 @@
+<title>AI로 설계하는 포트폴리오 — Midjourney 이미지·비디오 프롬프트 실전 가이드</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0C2040;
+    --ink-2:     #3E5C7A;
+    --ink-3:     #8AAAC6;
+    --surface:   #EDF1F8;
+    --surface-2: #F6F8FC;
+    --card:      #FFFFFF;
+    --border:    #D0DAE8;
+    --c-eat:     #1A5C3A;
+    --c-eat-bg:  #E8F5EE;
+    --mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:       #C4D6EE; --ink-2: #7898B8; --ink-3: #446688;
+      --surface:   #09141F; --surface-2: #0D1A28; --card: #142030; --border: #1C3050;
+      --c-eat: #2AA870; --c-eat-bg: #071A10;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink:       #C4D6EE; --ink-2: #7898B8; --ink-3: #446688;
+    --surface:   #09141F; --surface-2: #0D1A28; --card: #142030; --border: #1C3050;
+    --c-eat: #2AA870; --c-eat-bg: #071A10;
+  }
+  :root[data-theme="light"] {
+    --ink:       #0C2040; --ink-2: #3E5C7A; --ink-3: #8AAAC6;
+    --surface:   #EDF1F8; --surface-2: #F6F8FC; --card: #FFFFFF; --border: #D0DAE8;
+    --c-eat: #1A5C3A; --c-eat-bg: #E8F5EE;
+  }
+
+  html { font-size: 15px; }
+  body {
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--surface); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 0 20px 100px; }
+
+  /* header */
+  .doc-head { background: var(--ink); color: #fff; padding: 48px 40px 40px; margin: 0 -20px 32px; }
+  .doc-head__kicker { font-size: 13px; letter-spacing: .04em; opacity: .75; margin-bottom: 10px; }
+  .doc-head__title { font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.3; margin-bottom: 14px; text-wrap: balance; }
+  .doc-head__sub { font-size: 15px; opacity: .82; max-width: 60ch; margin-bottom: 18px; }
+  .doc-head__meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .doc-head__badge { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 5px 14px; font-size: 12.5px; }
+  .doc-head__badge strong { font-weight: 700; margin-right: 4px; }
+
+  /* toc */
+  .toc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 26px; margin: 0 0 40px; }
+  .toc h2 { font-size: 15px; letter-spacing: .03em; color: var(--ink-2); margin-bottom: 12px; text-transform: uppercase; }
+  .toc ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+  .toc a { color: var(--ink); text-decoration: none; font-size: 14.5px; }
+  .toc a:hover { color: var(--c-eat); }
+  .toc .n { font-family: var(--mono); color: var(--c-eat); margin-right: 6px; }
+
+  /* sections */
+  .part { margin: 56px 0 0; scroll-margin-top: 20px; }
+  .part-kicker { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-eat); background: var(--c-eat-bg); border-radius: 6px; padding: 4px 10px; margin-bottom: 10px; }
+  .part h2 { font-size: clamp(22px,3vw,28px); font-weight: 800; margin-bottom: 6px; text-wrap: balance; }
+  .part .part-desc { color: var(--ink-2); font-size: 14.5px; max-width: 68ch; margin-bottom: 22px; }
+  h3.sub { font-size: 18px; font-weight: 700; margin: 28px 0 10px; }
+  h4.sub2 { font-size: 15px; font-weight: 700; margin: 18px 0 8px; color: var(--ink-2); }
+  p { margin: 8px 0; }
+  strong { font-weight: 700; }
+  a { color: var(--c-eat); }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+  .callout { background: var(--c-eat-bg); border: 1px solid var(--c-eat); border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 14px; }
+  .callout strong { color: var(--c-eat); }
+
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 14px 0; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; background: var(--surface-2); }
+  tr:last-child td { border-bottom: none; }
+
+  code.inline { font-family: var(--mono); background: var(--c-eat-bg); color: var(--c-eat); padding: .1em .4em; border-radius: 4px; font-size: .9em; }
+
+  pre.prompt {
+    font-family: var(--mono); font-size: 12.8px; background: var(--ink); color: #E8F0FF;
+    padding: 14px 16px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+    border-radius: 8px; margin: 8px 0;
+  }
+  .prompt-en { color: #9FD8B8; }
+
+  .promptcard { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 14px 0; background: var(--card); }
+  .promptcard .id { font-family: var(--mono); font-size: 11px; color: #fff; background: var(--c-eat); border-radius: 5px; display: inline-block; padding: 2px 8px; margin-bottom: 8px; }
+  .promptcard h4 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+  .promptcard .note { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+
+  ol.steps { list-style: none; counter-reset: step; margin: 10px 0; }
+  ol.steps li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  ol.steps li::before { content: counter(step); font-family: var(--mono); color: var(--c-eat); font-weight: 700; }
+  ol.steps li:last-child { border-bottom: none; }
+
+  ul.plain { list-style: none; margin: 8px 0; }
+  ul.plain li { padding: 6px 0 6px 20px; position: relative; border-bottom: 1px solid var(--border); font-size: 14px; }
+  ul.plain li:last-child { border-bottom: none; }
+  ul.plain li::before { content: "—"; position: absolute; left: 0; color: var(--c-eat); }
+
+  .worksheet { border: 2px dashed var(--ink-3); border-radius: 12px; padding: 18px 20px; margin: 16px 0; background: var(--surface-2); }
+  .worksheet .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+  .worksheet input, .worksheet .blank { border-bottom: 1px solid var(--ink-3); display: inline-block; min-width: 160px; }
+  .fill { border-bottom: 1px solid var(--ink-3); display: block; min-height: 22px; margin: 4px 0 10px; }
+
+  .footer-note { margin: 60px 0 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-2); text-align: center; }
+  .rubric-score { font-family: var(--mono); font-weight: 700; color: var(--c-eat); }
+
+  @media print {
+    .part { page-break-before: always; }
+    body { background: #fff; }
+  }
+  @media (max-width: 640px) {
+    .toc ol { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="doc-head">
+    <p class="doc-head__kicker"><a href="index.html" style="color:inherit; opacity:.85;">← 산학협력 과제 안내서로 돌아가기</a> &nbsp;·&nbsp; 서울시기술교육원 컴퓨터그래픽디자인과 · 산학협력 프로젝트 연계 자료</p>
+    <h1 class="doc-head__title">AI로 설계하는 포트폴리오<br>Midjourney 이미지·비디오 프롬프트 실전 가이드</h1>
+    <p class="doc-head__sub">디자인 교육생이 Midjourney를 단순 이미지 생성 도구가 아니라 콘셉트 기획·시안 제작·모션 결과물·과정 기록 도구로 활용하도록 돕는 실습 가이드북입니다. 산학협력 파트너사 <strong>잇포레스트(EATFORREST)</strong> 프로젝트를 실제 사례로 삼아 전 과정을 시연합니다.</p>
+    <div class="doc-head__meta">
+      <span class="doc-head__badge"><strong>기준 버전</strong> Midjourney v8.2</span>
+      <span class="doc-head__badge"><strong>실습</strong> 6회차 · 회차당 3시간</span>
+      <span class="doc-head__badge"><strong>산출물</strong> 이미지 8~12점 · 영상 2~3점</span>
+      <span class="doc-head__badge"><strong>연계 프로젝트</strong> 잇포레스트 산학협력</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h2>목차</h2>
+    <ol>
+      <li><span class="n">Part 1</span><a href="#part1">AI 포트폴리오의 기준</a></li>
+      <li><span class="n">Part 2</span><a href="#part2">프로젝트 기획</a></li>
+      <li><span class="n">Part 3</span><a href="#part3">Midjourney 이미지 프롬프트</a></li>
+      <li><span class="n">Part 4</span><a href="#part4">프롬프트 개선 실습</a></li>
+      <li><span class="n">Part 5</span><a href="#part5">이미지에서 영상으로</a></li>
+      <li><span class="n">Part 6</span><a href="#part6">포트폴리오 편집 가이드</a></li>
+      <li><span class="n">Part 7</span><a href="#part7">실습 커리큘럼 &amp; 평가 루브릭</a></li>
+      <li><span class="n">부록</span><a href="#appendix">워크시트 &amp; 참고 자료</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= PART 1 ================= -->
+  <section class="part" id="part1">
+    <span class="part-kicker">Part 1</span>
+    <h2>AI 포트폴리오의 기준</h2>
+    <p class="part-desc">AI로 이미지를 "빨리" 만드는 것과 "잘" 만드는 것은 다릅니다. 이 파트는 AI 생성물을 포트폴리오로 인정받게 만드는 기준선을 정합니다.</p>
+
+    <h3 class="sub">1-1. AI 생성물과 디자이너의 역할 구분</h3>
+    <p>Midjourney는 <strong>소재를 만드는 도구</strong>이고, 디자인은 여러분이 완성합니다. 채용 담당자와 심사위원이 보는 것은 "AI가 무엇을 만들었는가"가 아니라 "여러분이 무엇을 판단하고 편집했는가"입니다.</p>
+    <table>
+      <tr><th>AI가 하는 일</th><th>디자이너가 하는 일</th></tr>
+      <tr><td>프롬프트에 따라 이미지·영상 초안을 대량 생성</td><td>콘셉트 기획, 타깃 설정, 문제 정의</td></tr>
+      <tr><td>다양한 스타일·구도 변주 제시</td><td>목적에 맞는 결과 선별과 근거 있는 판단</td></tr>
+      <tr><td>디테일 렌더링(질감, 조명, 색)</td><td>레이아웃, 타이포그래피, 후보정, 목업 합성</td></tr>
+      <tr><td>반복 실험을 빠르게 수행</td><td>실험 방향을 설계하고 결과를 해석</td></tr>
+    </table>
+
+    <h3 class="sub">1-2. 좋은 포트폴리오의 구조: 문제 – 전략 – 시각화 – 검증</h3>
+    <p>결과 이미지 한 장만 던지듯 나열하는 포트폴리오는 설득력이 없습니다. 아래 4단계 구조로 각 프로젝트를 설명하세요.</p>
+    <ol class="steps">
+      <li><strong>문제</strong> — 이 프로젝트가 해결하려는 것은 무엇인가? (예: "잇포레스트는 비건 디저트라는 인식이 부족한 채로 채식 저관여 소비자에게 도달해야 한다")</li>
+      <li><strong>전략</strong> — 어떤 메시지·톤·시각 언어로 접근했는가?</li>
+      <li><strong>시각화</strong> — AI로 어떻게 실험하고, 무엇을 선택했는가?</li>
+      <li><strong>검증</strong> — 결과가 목표에 부합하는 근거는 무엇인가? (타깃 반응, 브랜드 적합성, 매체 규격 등)</li>
+    </ol>
+
+    <h3 class="sub">1-3. AI 사용 사실 및 제작 기여도 표기</h3>
+    <p>포트폴리오에는 반드시 AI 도구 사용 사실과 본인의 기여 범위를 명시합니다. 이는 숨길 것이 아니라, 오히려 AI를 <strong>전략적으로 다룰 줄 아는 디자이너</strong>임을 보여주는 요소입니다.</p>
+    <div class="card">
+      <span style="font-family:var(--mono); font-size:11px; color:var(--ink-2);">표기 예시</span>
+      <pre class="prompt">AI 활용: Midjourney v8.2 이미지·영상 생성
+디자인 기여: 콘셉트 기획, 아트디렉션, 프롬프트 설계, 결과 선별,
+후보정, 레이아웃, 타이포그래피, 목업 편집</pre>
+    </div>
+
+    <h3 class="sub">1-4. 레퍼런스·저작권·초상권 유의사항</h3>
+    <ul class="plain">
+      <li>타인의 브랜드 로고, 특정 작가의 화풍을 그대로 복제하도록 지시하는 프롬프트는 사용하지 않습니다.</li>
+      <li>실제 인물 사진을 <code class="inline">--cref</code>/<code class="inline">--oref</code>/이미지 프롬프트에 무단으로 사용하지 않습니다. (본인 사진이거나 라이선스가 있는 경우만)</li>
+      <li>AI로 생성한 인물 이미지를 실존 인물처럼 홍보물에 사용하지 않습니다.</li>
+      <li>클라이언트(잇포레스트 등) 프로젝트에 사용하는 이미지는 상업적 이용 범위를 사전에 확인합니다.</li>
+      <li>결과물이 특정 브랜드·캐릭터와 지나치게 유사할 경우 재생성하거나 충분히 변형합니다.</li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 2 ================= -->
+  <section class="part" id="part2">
+    <span class="part-kicker">Part 2</span>
+    <h2>프로젝트 기획</h2>
+    <p class="part-desc">프롬프트를 쓰기 전, 무엇을 왜 만드는지부터 정합니다. 이 파트에서는 잇포레스트 산학협력 프로젝트를 실제 예시로 브리프 작성법을 시연합니다.</p>
+
+    <h3 class="sub">2-1. 프로젝트 유형 선택</h3>
+    <table>
+      <tr><th>유형</th><th>산출물 예시</th></tr>
+      <tr><td><strong>브랜딩</strong></td><td>로고, 컬러 시스템, 브랜드 무드 비주얼</td></tr>
+      <tr><td><strong>패키지</strong></td><td>박스, 라벨, 스티커, 태그 카드</td></tr>
+      <tr><td><strong>에디토리얼</strong></td><td>매거진 커버·지면, 브로슈어</td></tr>
+      <tr><td><strong>캠페인</strong></td><td>포스터, SNS 광고 소재, 이벤트 비주얼</td></tr>
+      <tr><td><strong>공간·전시</strong></td><td>매장 사이니지, 팝업 전시 비주얼</td></tr>
+      <tr><td><strong>캐릭터</strong></td><td>마스코트 설정화, 굿즈, 스티커</td></tr>
+      <tr><td><strong>영상 콘텐츠</strong></td><td>SNS 릴스, 브랜드 모션, 제품 홍보 영상</td></tr>
+    </table>
+
+    <h3 class="sub">2-2. 케이스 스터디 — 잇포레스트(EATFORREST)</h3>
+    <div class="callout">
+      <strong>잇포레스트</strong>는 서울시기술교육원 컴퓨터그래픽디자인과의 산학협력 파트너사로, 비건 프리미엄 디저트 브랜드입니다. 슬로건은 "맛있어서 먹었더니 비건이었다"이며, 최근 반려견·시니어 타깃 홍보물을 템플릿 형태로 제작하는 과제가 진행 중입니다. 이 가이드북의 모든 예시는 이 프로젝트를 기준으로 작성되었습니다.
+    </div>
+    <table>
+      <tr><th>항목</th><th>내용</th></tr>
+      <tr><td>브랜드 컬러</td><td>Forest Green #1A5C3A · Amber #E76F28 · Cream #FAF7F0</td></tr>
+      <tr><td>캐릭터</td><td>잇둥이(고슴도치) — 피트니스(오렌지) / 반려동물(파스텔 블루) / 어린이(무지개) / 시니어(라벤더) 4개 에디션</td></tr>
+      <tr><td>이번 과제</td><td>반려견·시니어 타겟 홍보물 → 템플릿화</td></tr>
+    </table>
+
+    <h4 class="sub2">1페이지 브리프 작성 예시 — 잇포레스트 반려견 에디션 홍보물</h4>
+    <div class="worksheet">
+      <span class="tag">Worksheet 1 · 1페이지 브리프</span>
+      <table>
+        <tr><td style="width:32%;"><strong>프로젝트명</strong></td><td>잇포레스트 × 잇둥이 반려동물 에디션 SNS 카드뉴스</td></tr>
+        <tr><td><strong>해결할 문제</strong></td><td>반려인 타깃에게 "비건 디저트=반려동물과 함께 즐기는 건강한 간식"이라는 인식을 심어야 함</td></tr>
+        <tr><td><strong>타깃</strong></td><td>2030 반려견주, 인스타그램 주 이용자</td></tr>
+        <tr><td><strong>핵심 메시지</strong></td><td>"우리 아이도 함께, 죄책감 없는 간식"</td></tr>
+        <tr><td><strong>감정 키워드 3개</strong></td><td>포근함 · 안심 · 사랑스러움</td></tr>
+        <tr><td><strong>시각 키워드 5개</strong></td><td>파스텔 블루, 부드러운 털 질감, 자연광, 손그림 느낌, 여백</td></tr>
+        <tr><td><strong>최종 매체와 규격</strong></td><td>인스타그램 카드뉴스 (1:1, 4장 세트)</td></tr>
+      </table>
+    </div>
+
+    <h3 class="sub">2-3. 무드보드와 금지 요소 정의</h3>
+    <p>본격적으로 프롬프트를 쓰기 전, 참고 이미지 6~10장을 모아 "이렇게 가고 싶다"와 "이건 피하고 싶다"를 함께 정리하세요.</p>
+    <table>
+      <tr><th>구분</th><th>잇포레스트 반려견 에디션 예시</th></tr>
+      <tr><td>지향 (Do)</td><td>파스텔톤, 부드러운 조명, 손그림 느낌의 캐릭터, 여백이 있는 구도</td></tr>
+      <tr><td>지양 (Don't)</td><td>실사 반려동물 사진(초상권), 과도한 채도, 상업적으로 흔한 스톡이미지 톤</td></tr>
+    </table>
+  </section>
+
+  <!-- ================= PART 3 ================= -->
+  <section class="part" id="part3">
+    <span class="part-kicker">Part 3</span>
+    <h2>Midjourney 이미지 프롬프트</h2>
+    <p class="part-desc">프롬프트는 길게 명령하기보다, 중요한 요소를 명확하게 묘사하는 방식으로 작성합니다. Midjourney 공식 가이드 역시 짧고 분명한 프롬프트를 권장합니다. <a href="https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics" target="_blank">Prompt Basics ↗</a></p>
+
+    <h3 class="sub">3-1. 기본 공식</h3>
+    <pre class="prompt">[주제] + [핵심 형태/행동] + [환경] + [빛] + [색] + [매체/질감] + [구도] + [비율/설정]</pre>
+
+    <h4 class="sub2">기본 템플릿</h4>
+    <pre class="prompt prompt-en">[subject], [key visual action or form], in [environment],
+[lighting], [color palette], [medium and texture],
+[composition], clean visual hierarchy --ar [ratio]</pre>
+
+    <div class="callout">
+      <strong>이미지 프롬프트(레퍼런스) 활용 규칙</strong>
+      <ul class="plain" style="margin-top:8px;">
+        <li>레퍼런스 이미지는 결과를 정확히 복제하는 도구가 아니라, 구성·색·형태의 방향을 참고시키는 도구입니다.</li>
+        <li>최종 결과와 같은 비율로 레퍼런스를 미리 크롭하세요.</li>
+        <li>이미지 프롬프트의 영향력은 <code class="inline">--iw</code>로 조절하며 범위는 0~3입니다 (v8.1 기준, v8.2에서도 동일). <a href="https://docs.midjourney.com/hc/en-us/articles/32040250122381-Image-Prompts" target="_blank">Image Prompts 공식 안내 ↗</a></li>
+        <li>한 번에 모든 조건을 바꾸지 않습니다. 버전마다 바꾸는 요소는 1~2개로 제한하세요. (Part 4 참고)</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">3-2. 프로젝트 유형별 프롬프트 20종</h3>
+
+    <h4 class="sub2">① 브랜딩</h4>
+    <div class="promptcard">
+      <span class="id">B-01</span><h4>프리미엄 브랜드 키비주얼</h4>
+      <pre class="prompt prompt-en">premium Korean tea brand key visual, translucent tea leaves swirling around a
+sculptural glass bottle, quiet dawn mist, deep forest green and warm ivory,
+refined editorial photography, soft directional studio lighting, centered
+composition, generous negative space --ar 4:5</pre>
+      <p class="note">고급스러운 브랜드 무드를 보여줄 때 쓰는 기본형입니다. 색과 소재 질감 키워드가 브랜드 톤을 결정합니다.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">B-02</span><h4>잇포레스트 브랜드 무드 비주얼</h4>
+      <pre class="prompt prompt-en">brand lifestyle photography for a vegan dessert brand, a slice of dessert on a
+warm wooden table with soft green leaves nearby, natural window light, forest
+green and cream color palette, calm and wholesome atmosphere, editorial product
+photography --ar 4:5 --raw</pre>
+      <p class="note">잇포레스트의 브랜드 컬러(Forest Green·Cream)와 "자연·건강" 무드를 결합한 브랜딩 대표컷입니다.</p>
+    </div>
+
+    <div class="promptcard">
+      <span class="id">B-03</span><h4>스타트업 로고 컨셉</h4>
+      <pre class="prompt prompt-en">modern startup logo concept, abstract geometric mark, minimalist, scalable
+vector style, clean lines, multiple color variations --v 8.2 --raw</pre>
+      <p class="note">로고 자체를 여러 방향으로 탐색할 때 쓰는 프롬프트입니다. 벡터화가 필요하므로 최종 로고는 일러스트레이터에서 직접 그려 완성하세요.</p>
+    </div>
+
+    <h4 class="sub2">② 패키지</h4>
+    <div class="promptcard">
+      <span class="id">P-01</span><h4>친환경 패키지 목업</h4>
+      <pre class="prompt prompt-en">eco-friendly product packaging design mockup, kraft paper texture, minimalist
+label design, natural colors, store shelf presentation --ar 4:3 --v 8.2</pre>
+      <p class="note">패키지 프로젝트의 기본형입니다. 재질 키워드(kraft paper 등)를 명시해야 실물감이 생깁니다.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">P-02</span><h4>잇포레스트 반려견 에디션 패키지 라벨</h4>
+      <pre class="prompt prompt-en">circular product label design for a vegan dog-friendly dessert, a small cute
+hedgehog character mascot waving, pastel blue and cream color palette, hand-drawn
+illustration style, warm rounded typography space at the bottom --ar 1:1 --raw</pre>
+      <p class="note">잇둥이 캐릭터의 반려동물 에디션(파스텔 블루) 톤을 반영한 라벨 시안입니다. 실제 캐릭터 세부 디자인은 <code class="inline">잇둥이_프롬프트_마스터가이드.md</code>를 함께 참고하세요.</p>
+    </div>
+
+    <div class="promptcard">
+      <span class="id">P-03</span><h4>잇포레스트 배송 박스 목업</h4>
+      <pre class="prompt prompt-en">premium food brand shipping box mockup, unbleached kraft paper texture, warm
+craft aesthetic, forest green ink typography space on the front panel, soft
+natural lighting, flat-lay product shot on a cream linen surface --ar 4:3 --raw</pre>
+      <p class="note">잇포레스트 배송 박스 초안입니다. 캐릭터·타이포는 이 배경 위에 별도로 합성합니다.</p>
+    </div>
+
+    <h4 class="sub2">③ 에디토리얼</h4>
+    <div class="promptcard">
+      <span class="id">E-01</span><h4>매거진 커버</h4>
+      <pre class="prompt prompt-en">fashion editorial magazine cover photograph, a model standing against a plain
+studio backdrop, bold confident pose, natural window lighting, high-fashion
+minimalist styling, negative space at the top for a magazine masthead
+--ar 3:4 --raw</pre>
+      <p class="note">타이틀·로고가 들어갈 여백을 프롬프트에 명시하는 것이 핵심입니다.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">E-02</span><h4>브랜드 스토리 지면 배경</h4>
+      <pre class="prompt prompt-en">editorial magazine spread photography, a person's hands preparing a dessert in a
+sunlit minimalist kitchen, soft natural light, warm neutral tones, large empty
+wall space on the left third of the frame for a text column --ar 3:2 --raw</pre>
+      <p class="note">잇포레스트 브랜드 스토리(창업 계기 등) 인터뷰 지면에 쓸 수 있는 배경입니다.</p>
+    </div>
+
+    <div class="promptcard">
+      <span class="id">E-03</span><h4>브로슈어 표지</h4>
+      <pre class="prompt prompt-en">corporate brochure cover design, abstract architectural photograph of a modern
+building facade, geometric shadows, clean minimal composition, soft grey and
+beige tones, large negative space in the lower half for a title block
+--ar 3:4 --raw</pre>
+      <p class="note">기관·기업 소개서용 절제된 표지입니다.</p>
+    </div>
+
+    <h4 class="sub2">④ 캠페인</h4>
+    <div class="promptcard">
+      <span class="id">C-01</span><h4>실험적 타이포그래피 포스터</h4>
+      <pre class="prompt prompt-en">experimental typography poster for an independent film festival, abstract
+silver ribbons creating a sense of tension and acceleration, black background
+with electric blue accents, Swiss grid-inspired composition, high contrast
+screen-print texture, large empty area for title placement --ar 2:3</pre>
+      <p class="note">강렬한 인상이 필요한 캠페인/이벤트 포스터의 기본형입니다.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">C-02</span><h4>잇포레스트 시니어 에디션 캠페인 포스터</h4>
+      <pre class="prompt prompt-en">warm campaign poster background for a senior-friendly vegan dessert, soft
+lavender and cream gradient, gentle morning light, minimalist composition with
+plenty of negative space, comforting and trustworthy mood, empty space at the
+top for a headline --ar 3:4 --raw</pre>
+      <p class="note">시니어 에디션(라벤더)의 "안심·신뢰" 톤을 반영했습니다. 이 배경 위에 큰 타이포그래피(가독성 우선)를 얹으면 완성됩니다.</p>
+    </div>
+
+    <div class="promptcard">
+      <span class="id">C-03</span><h4>페스티벌 포스터</h4>
+      <pre class="prompt prompt-en">music festival poster background, vibrant gradient sky with bold saturated
+colors, silhouettes of a crowd at the bottom edge, dynamic sunburst light rays,
+energetic and youthful mood, large empty space in the center for lineup
+typography --ar 2:3</pre>
+      <p class="note">역동적인 이벤트 포스터가 필요할 때 쓰는 컬러풀한 배경입니다.</p>
+    </div>
+
+    <h4 class="sub2">⑤ 공간·전시</h4>
+    <div class="promptcard">
+      <span class="id">S-01</span><h4>팝업 스토어 공간 비주얼</h4>
+      <pre class="prompt prompt-en">minimalist pop-up store interior design, wooden shelving displaying dessert
+boxes, warm ambient lighting, forest green accent wall, cozy and inviting
+atmosphere, wide-angle interior photography --ar 16:9 --raw</pre>
+      <p class="note">공간 기획 포트폴리오에서 "완성된 매장이 어떤 느낌일지"를 미리 보여주는 렌더링입니다.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">S-02</span><h4>전시 사이니지 목업</h4>
+      <pre class="prompt prompt-en">minimalist exhibition signage mockup, a hanging fabric banner in a bright
+gallery space, soft even lighting, clean typography space, monochrome grey
+tones --ar 2:3 --raw</pre>
+      <p class="note">전시/행사 공간 안내 사이니지 시안에 활용합니다.</p>
+    </div>
+
+    <div class="promptcard">
+      <span class="id">S-03</span><h4>잇포레스트 매장 쇼윈도 연출</h4>
+      <pre class="prompt prompt-en">minimalist bakery storefront window display, dessert boxes arranged on a
+wooden stand, soft warm evening light, forest green signage accent, inviting
+and cozy street-level photography --ar 4:5 --raw</pre>
+      <p class="note">오프라인 매장/팝업 기획 포트폴리오 페이지에 쓸 수 있습니다.</p>
+    </div>
+
+    <h4 class="sub2">⑥ 캐릭터</h4>
+    <div class="promptcard">
+      <span class="id">K-01</span><h4>캐릭터 설정화 (니지 활용)</h4>
+      <pre class="prompt prompt-en">cute mascot character concept sheet, a small chibi hedgehog character with
+soft rounded spikes, friendly smile, three different poses shown side by side,
+simple flat colors, thick clean outline, white background --niji 7 --ar 16:9</pre>
+      <p class="note">캐릭터 프로젝트는 니지(Niji) 모델이 적합합니다. 자세한 사용법은 <code class="inline">니지-실습가이드.html</code> 참고.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">K-02</span><h4>잇둥이 시니어 에디션 굿즈 스티커</h4>
+      <pre class="prompt prompt-en">cute chibi hedgehog character sticker design, wearing small round glasses and
+a lavender scarf, gentle warm smile, sitting pose, simple flat colors, thick
+clean outline, white background, sticker die-cut style --niji 7 --ar 1:1</pre>
+      <p class="note">잇둥이 4개 에디션 중 시니어(라벤더) 톤의 굿즈 스티커 예시입니다.</p>
+    </div>
+
+    <div class="promptcard">
+      <span class="id">K-03</span><h4>잇둥이 피트니스 에디션 설정화</h4>
+      <pre class="prompt prompt-en">full body character concept art, a small chibi hedgehog character wearing an
+orange sporty headband and sneakers, energetic running pose, simple flat
+colors, thick clean outline, white background --niji 7 --ar 3:4</pre>
+      <p class="note">4대 에디션 중 피트니스(오렌지) 톤의 설정화입니다.</p>
+    </div>
+
+    <h4 class="sub2">⑦ 영상 콘텐츠 (기초 이미지)</h4>
+    <div class="promptcard">
+      <span class="id">V-01</span><h4>영상화용 브랜드 무드 이미지</h4>
+      <pre class="prompt prompt-en">brand lifestyle scene for a vegan dessert brand, a steaming cup of tea next to
+a dessert on a wooden table by a window, warm morning light, soft blurred
+background, editorial product photography --ar 4:5 --raw</pre>
+      <p class="note">이 이미지가 영상 프롬프트(Part 5)의 시작 프레임이 됩니다. 배경에 움직일 여지(김, 빛)를 미리 넣어두는 것이 핵심입니다.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">V-02</span><h4>캐릭터 등장용 기초 이미지 (잇둥이)</h4>
+      <pre class="prompt prompt-en">full body character concept art, a small chibi hedgehog character standing in
+a ruined-looking pastel room, dust particles in the air, dramatic side
+lighting, anime illustration --niji 7 --ar 2:3</pre>
+      <p class="note">Part 5 MV-04 캐릭터 등장 모션의 시작 프레임으로 사용합니다.</p>
+    </div>
+
+    <p style="margin-top:18px; font-size:13.5px; color:var(--ink-2);">※ 여기 수록된 9개 예시 외에, 분야별로 더 많은 프롬프트가 필요하면 <code class="inline">포트폴리오-활용프롬프트.html</code>(15종)과 <code class="inline">실습용프롬프트10종세트.html</code>을 함께 활용하세요. 총 20종 이상의 프롬프트 뱅크가 됩니다.</p>
+  </section>
+
+  <!-- ================= PART 4 ================= -->
+  <section class="part" id="part4">
+    <span class="part-kicker">Part 4</span>
+    <h2>프롬프트 개선 실습</h2>
+    <p class="part-desc">첫 프롬프트로 완벽한 결과가 나오는 경우는 거의 없습니다. 아래 4단계로 반복 개선하세요.</p>
+
+    <table>
+      <tr><th>버전</th><th>목표</th><th>수정 기준</th></tr>
+      <tr><td><strong>V1 탐색</strong></td><td>콘셉트의 가능성 확인</td><td>주제·무드·매체만 설정</td></tr>
+      <tr><td><strong>V2 구조화</strong></td><td>구도와 색 체계 확정</td><td>구도·빛·비율 추가</td></tr>
+      <tr><td><strong>V3 정교화</strong></td><td>브랜드 고유성 확보</td><td>재질·여백·디테일 조정</td></tr>
+      <tr><td><strong>V4 선별</strong></td><td>최종 시안 선택</td><td>목적 적합성·독창성·편집성 평가</td></tr>
+    </table>
+
+    <h3 class="sub">잇포레스트 사례로 보는 V1 → V4 진행 과정</h3>
+    <div class="promptcard">
+      <span class="id">V1</span><h4>탐색 — 주제·무드·매체만</h4>
+      <pre class="prompt prompt-en">vegan dessert, hedgehog mascot, cute</pre>
+      <p class="note">평가: 너무 막연함. 구도와 톤이 매번 크게 달라짐 → 유지: 캐릭터 소재 자체는 방향이 맞음.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">V2</span><h4>구조화 — 구도·빛·비율 추가</h4>
+      <pre class="prompt prompt-en">cute chibi hedgehog mascot next to a vegan dessert, soft natural window light,
+centered composition --ar 1:1</pre>
+      <p class="note">평가: 구도는 안정됐지만 브랜드 컬러가 반영 안 됨 → 다음 실험: 색 팔레트 명시.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">V3</span><h4>정교화 — 재질·여백·디테일</h4>
+      <pre class="prompt prompt-en">cute chibi hedgehog mascot with pastel blue accents next to a vegan dessert on
+a cream-toned surface, soft natural window light, centered composition, clean
+negative space for text --ar 1:1 --raw</pre>
+      <p class="note">평가: 브랜드 톤 확보, 텍스트 여백까지 확보됨 → 최종 후보로 채택.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">V4</span><h4>선별 — 최종 채택 근거</h4>
+      <p class="note">목적 적합성: 반려동물 에디션 SNS 카드뉴스 목적에 부합. 독창성: 파스텔 톤+캐릭터 조합이 경쟁 브랜드 대비 차별적. 편집성: 텍스트 여백이 확보되어 카피 편집이 용이함. → <strong>V3를 최종 시안으로 채택.</strong></p>
+    </div>
+
+    <h3 class="sub">프롬프트 로그 워크시트</h3>
+    <div class="worksheet">
+      <span class="tag">Worksheet 2 · 프롬프트 로그</span>
+      <table>
+        <tr><th>버전</th><th>프롬프트 (원문 전체)</th><th>변경 요소</th><th>결과 평가</th><th>다음 실험</th></tr>
+        <tr><td>V1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>V2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>V3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= PART 5 ================= -->
+  <section class="part" id="part5">
+    <span class="part-kicker">Part 5</span>
+    <h2>이미지에서 영상으로</h2>
+    <p class="part-desc">Midjourney 영상은 시작 프레임을 바탕으로 약 5초 길이의 영상을 생성합니다. 영상 프롬프트 1회에 4개 결과가 생성되며, Low Motion과 High Motion을 선택할 수 있습니다. <a href="https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video" target="_blank">Video 공식 안내 ↗</a></p>
+
+    <h3 class="sub">5-1. 영상 프롬프트 공식</h3>
+    <pre class="prompt">[시작 프레임 설명] + [주체의 움직임] + [카메라 움직임] + [빛/공기의 변화] + [속도와 분위기]</pre>
+
+    <h4 class="sub2">저움직임(Low Motion) 템플릿</h4>
+    <pre class="prompt prompt-en">The tea leaves drift slowly around the bottle, subtle mist passing through,
+locked camera, gentle morning light changing softly, elegant and calm
+--motion low --raw</pre>
+
+    <h4 class="sub2">고움직임(High Motion) 템플릿</h4>
+    <pre class="prompt prompt-en">The poster ribbons burst outward and fold into new typographic shapes, fast
+camera push-in with slight orbit, energetic flashes of blue light, bold
+kinetic motion --motion high</pre>
+
+    <div class="callout">
+      <strong>영상 제작 원칙</strong>
+      <ul class="plain" style="margin-top:8px;">
+        <li>영상 1점에는 메시지 1개와 주된 움직임 1개만 설정합니다.</li>
+        <li>브랜드·에디토리얼 작업은 <code class="inline">--motion low</code>부터 시작하세요.</li>
+        <li><code class="inline">--motion high</code>는 역동적인 장면에 효과적이지만 왜곡·불안정한 움직임이 발생할 수 있어 선별 기준을 엄격히 적용합니다.</li>
+        <li><code class="inline">--raw</code>는 Midjourney의 과도한 해석을 줄이고 프롬프트의 영향을 높일 때 사용합니다.</li>
+        <li>영상의 시작과 끝을 연결해야 할 경우 <code class="inline">--loop</code> 또는 <code class="inline">--end [이미지 URL]</code> 종료 프레임 기능을 활용합니다.</li>
+        <li>초안 단계는 <code class="inline">--bs 1</code>로 적게 생성해 GPU 비용을 아끼고, 방향이 확정되면 최종본을 만드세요.</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">5-2. 영상 프롬프트 10종</h3>
+
+    <div class="promptcard">
+      <span class="id">MV-01</span><h4>브랜드 시네마그래프 (Part 3 V-01 이미지 활용)</h4>
+      <pre class="prompt prompt-en">steam rises steadily from the tea, sunlight subtly flickers through the
+window, everything else remains completely still --motion low --loop</pre>
+      <p class="note">정지 이미지 대비 SNS 체류시간을 늘리는 시네마그래프 형식입니다.</p>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-02</span><h4>제품 히어로 연출</h4>
+      <pre class="prompt prompt-en">the light slowly sweeps across the product surface revealing its texture,
+camera slowly pushes in towards the product --motion low --raw</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-03</span><h4>로고 브리딩 모션</h4>
+      <pre class="prompt prompt-en">the logo mark gently pulses with a soft glowing light, subtle particles
+slowly float around it, background remains still --motion low --raw</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-04</span><h4>캐릭터 등장 모션 (잇둥이)</h4>
+      <pre class="prompt prompt-en">the hedgehog character waves one paw and tilts its head with a warm smile,
+soft particles drift through the light, gentle bounce in the motion
+--motion high --raw</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-05</span><h4>패키지 언박싱 무드</h4>
+      <pre class="prompt prompt-en">the box lid slowly lifts open, tissue paper gently shifts, soft light
+reflects off the surface --motion high --raw</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-06</span><h4>포스터 타이포 킥오프</h4>
+      <pre class="prompt prompt-en">the ribbons burst outward and fold into new typographic shapes, fast camera
+push-in with slight orbit, energetic flashes of light --motion high</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-07</span><h4>공간 워크스루</h4>
+      <pre class="prompt prompt-en">camera slowly moves forward through the interior space, light subtly shifts
+across the shelves as the camera passes --motion low --raw</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-08</span><h4>SNS 릴스 루프 (라이프스타일)</h4>
+      <pre class="prompt prompt-en">the hand slowly places the dessert on the plate, steam gently rises, soft
+light flickers subtly --motion low --loop</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-09</span><h4>이벤트 카운트다운</h4>
+      <pre class="prompt prompt-en">the geometric shapes slowly rotate and pulse with the gradient colors
+shifting, dynamic and energetic motion throughout --motion high --raw</pre>
+    </div>
+    <div class="promptcard">
+      <span class="id">MV-10</span><h4>북트레일러/내러티브 컷</h4>
+      <pre class="prompt prompt-en">the figure slowly continues walking along the shoreline, waves gently move
+in and out, soft wind moves through the scene --motion low --raw</pre>
+    </div>
+
+    <p style="margin-top:14px; font-size:13.5px; color:var(--ink-2);">※ 더 많은 영상 예시와 포트폴리오 활용법은 <code class="inline">영상제작-실습가이드.html</code>, <code class="inline">영상포트폴리오-활용프롬프트.html</code>에 정리되어 있습니다.</p>
+
+    <h3 class="sub">영상 콘티 워크시트</h3>
+    <div class="worksheet">
+      <span class="tag">Worksheet 3 · 영상 콘티</span>
+      <table>
+        <tr><th>구간</th><th>화면 설명</th><th>움직임</th><th>사운드/자막 메모</th></tr>
+        <tr><td>0~2초</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>2~4초</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>4~5초</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= PART 6 ================= -->
+  <section class="part" id="part6">
+    <span class="part-kicker">Part 6</span>
+    <h2>포트폴리오 편집 가이드</h2>
+    <p class="part-desc">프로젝트 1개는 아래 8단계 순서로 편집합니다.</p>
+
+    <ol class="steps">
+      <li><strong>표지</strong> — 프로젝트명, 한 줄 콘셉트, 대표 비주얼</li>
+      <li><strong>문제 정의</strong> — 무엇을 왜 디자인했는가</li>
+      <li><strong>리서치와 무드보드</strong> — 시각적 판단의 근거</li>
+      <li><strong>AI 제작 전략</strong> — 사용 도구, 역할, 프롬프트 방향</li>
+      <li><strong>프롬프트 발전 과정</strong> — V1~V3 비교와 선택 이유</li>
+      <li><strong>최종 이미지</strong> — 매체 맥락을 반영한 목업 포함</li>
+      <li><strong>영상 결과물</strong> — QR 또는 링크, 시작 프레임과 모션 의도</li>
+      <li><strong>회고</strong> — 디자이너로서 직접 판단·편집한 지점</li>
+    </ol>
+
+    <h3 class="sub">잇포레스트 예시 스프레드 구성</h3>
+    <table>
+      <tr><th>페이지</th><th>내용</th></tr>
+      <tr><td>1</td><td>표지 — "잇포레스트 × 잇둥이 반려동물 에디션" + 대표 이미지</td></tr>
+      <tr><td>2</td><td>문제 정의 — 반려인 타깃 인지도 부족 문제 서술</td></tr>
+      <tr><td>3</td><td>무드보드 — Do/Don't 비교, 브랜드 컬러 스와치</td></tr>
+      <tr><td>4</td><td>AI 제작 전략 — Midjourney v8.2 + Niji 7 병행 사용 이유</td></tr>
+      <tr><td>5-6</td><td>프롬프트 V1~V3 비교 (Part 4 워크시트 활용)</td></tr>
+      <tr><td>7-9</td><td>최종 이미지 — 카드뉴스 4장 + 목업 합성</td></tr>
+      <tr><td>10</td><td>영상 결과물 — MV-04 캐릭터 등장 모션 + QR</td></tr>
+      <tr><td>11-12</td><td>회고 — 반려동물 사진 대신 캐릭터를 택한 판단 근거 서술</td></tr>
+    </table>
+
+    <div class="card">
+      <span style="font-family:var(--mono); font-size:11px; color:var(--ink-2);">AI 활용 표기 예시 (재수록)</span>
+      <pre class="prompt">AI 활용: Midjourney v8.2 이미지·영상 생성, Niji 7 캐릭터 일러스트
+디자인 기여: 콘셉트 기획, 아트디렉션, 프롬프트 설계, 결과 선별,
+후보정, 레이아웃, 타이포그래피, 목업 편집</pre>
+    </div>
+  </section>
+
+  <!-- ================= PART 7 ================= -->
+  <section class="part" id="part7">
+    <span class="part-kicker">Part 7</span>
+    <h2>실습 커리큘럼 &amp; 평가 루브릭</h2>
+
+    <h3 class="sub">7-1. 실습 커리큘럼 (6회차)</h3>
+    <table>
+      <tr><th>회차</th><th>학습 주제</th><th>수업 산출물</th></tr>
+      <tr><td>1</td><td>AI 포트폴리오와 주제 설정</td><td>1페이지 브리프</td></tr>
+      <tr><td>2</td><td>무드보드·이미지 프롬프트</td><td>프롬프트 V1~V2</td></tr>
+      <tr><td>3</td><td>시안 발전과 선택</td><td>최종 이미지 4점</td></tr>
+      <tr><td>4</td><td>이미지 확장과 편집</td><td>최종 이미지 8~12점</td></tr>
+      <tr><td>5</td><td>영상 프롬프트와 모션 설계</td><td>5초 영상 2~3점</td></tr>
+      <tr><td>6</td><td>포트폴리오 서술과 발표</td><td>포트폴리오 PDF</td></tr>
+    </table>
+
+    <h3 class="sub">7-2. 평가 루브릭</h3>
+    <table>
+      <tr><th>평가 항목</th><th>배점</th><th>기준</th></tr>
+      <tr><td>문제와 콘셉트</td><td class="rubric-score">20</td><td>타깃·메시지·시각 전략이 명확한가</td></tr>
+      <tr><td>프롬프트 설계</td><td class="rubric-score">20</td><td>목적에 맞게 작성·수정·기록했는가</td></tr>
+      <tr><td>시각적 완성도</td><td class="rubric-score">20</td><td>색·구도·타이포·매체 적용이 일관적인가</td></tr>
+      <tr><td>영상 연출</td><td class="rubric-score">15</td><td>시작 프레임, 모션, 카메라 의도가 연결되는가</td></tr>
+      <tr><td>디자이너의 기여</td><td class="rubric-score">15</td><td>선별·편집·후보정·구성의 판단이 보이는가</td></tr>
+      <tr><td>윤리와 출처</td><td class="rubric-score">10</td><td>AI 사용 및 외부 자료를 투명하게 표기했는가</td></tr>
+      <tr><td><strong>합계</strong></td><td class="rubric-score">100</td><td></td></tr>
+    </table>
+
+    <h3 class="sub">자기평가표 워크시트</h3>
+    <div class="worksheet">
+      <span class="tag">Worksheet 4 · 자기평가표</span>
+      <table>
+        <tr><th>평가 항목</th><th>배점</th><th>자체 점수</th><th>근거 메모</th></tr>
+        <tr><td>문제와 콘셉트</td><td>20</td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>프롬프트 설계</td><td>20</td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>시각적 완성도</td><td>20</td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>영상 연출</td><td>15</td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>디자이너의 기여</td><td>15</td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>윤리와 출처</td><td>10</td><td class="fill"></td><td class="fill"></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= APPENDIX ================= -->
+  <section class="part" id="appendix">
+    <span class="part-kicker">부록</span>
+    <h2>워크시트 &amp; 참고 자료</h2>
+
+    <h3 class="sub">이 가이드북에 포함된 워크시트</h3>
+    <ul class="plain">
+      <li>Worksheet 1 · 1페이지 브리프 (Part 2)</li>
+      <li>Worksheet 2 · 프롬프트 로그 (Part 4)</li>
+      <li>Worksheet 3 · 영상 콘티 (Part 5)</li>
+      <li>Worksheet 4 · 자기평가표 (Part 7)</li>
+    </ul>
+
+    <h3 class="sub">함께 보면 좋은 자료</h3>
+    <ul class="plain">
+      <li>미드저니 수업자료 전체 모음 — <a href="https://vipermo15-dotcom.github.io/cgd-midjourney-class/" target="_blank">cgd-midjourney-class ↗</a> (슬라이드·워크북·무드보드·퍼스널라이즈·레퍼런스·니지·영상·포트폴리오 프롬프트 등 14종)</li>
+      <li>잇포레스트 잇둥이 캐릭터 프롬프트 마스터가이드 — 패키지 유형별·4대 에디션별 상세 프롬프트 (산학협력 리소스 폴더)</li>
+      <li>잇포레스트 산학협력 과제안내서 — <a href="index.html">산학협력 프로젝트 과제 안내서 2026 ↗</a></li>
+    </ul>
+
+    <h3 class="sub">AI 윤리 &amp; 출처 표기 체크리스트</h3>
+    <ul class="plain">
+      <li>AI 사용 도구명과 버전을 명시했는가 (예: Midjourney v8.2, Niji 7)</li>
+      <li>본인의 디자인 기여 범위를 구체적으로 나열했는가</li>
+      <li>실존 인물·타 브랜드 로고를 무단으로 참조하지 않았는가</li>
+      <li>클라이언트 프로젝트의 경우 상업적 이용 범위를 확인했는가</li>
+      <li>외부 레퍼런스 이미지의 출처를 별도로 기록해두었는가</li>
+    </ul>
+  </section>
+
+  <div class="footer-note">서울시기술교육원 컴퓨터그래픽디자인과 · 산학협력 프로젝트 연계 자료<br>AI로 설계하는 포트폴리오 — Midjourney 이미지·비디오 프롬프트 실전 가이드 · 기준 버전 v8.2</div>
+</div>
